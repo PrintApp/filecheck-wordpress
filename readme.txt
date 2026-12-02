@@ -1,14 +1,14 @@
 === Filecheck – Print Preflight & File Upload Validation for WooCommerce ===
 Contributors: printapp
-Tags: preflight, woocommerce, file validation, print, pdf
+Tags: preflight, woocommerce, file upload, print, pdf
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Preflight artwork validation for WooCommerce. Gates "Add to Cart" until the customer uploads a print-ready file that passes your rules.
+Customer file upload for WooCommerce that checks and fixes print artwork (DPI, CMYK, bleed, fonts) before Add to Cart. Preflight for print shops.
 
 == Description ==
 
