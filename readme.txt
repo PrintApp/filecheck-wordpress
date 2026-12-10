@@ -4,7 +4,7 @@ Tags: preflight, woocommerce, file upload, print, pdf
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -138,6 +138,11 @@ Depending on your workflow rules, Filecheck can auto-correct common issues (RGB 
 
 == Changelog ==
 
+= 1.0.8 =
+* Fixed: when a product option changed the workflow (for example Tri-Fold to Gate Fold), a customer's new file could be added to the job from the previous workflow, including one whose proof was already approved. A saved upload now resumes only under the workflow it was started with.
+* New `window.filecheckWoo.setWorkflow('wf_...')` for scripts that change the workflow on the product page: it starts a separate job for guests and signed-in customers alike. `window.filecheckWoo.reset()` starts a new job under the same workflow.
+* An upload in progress from before this update is not resumed after a page refresh; the customer uploads it again.
+
 = 1.0.7 =
 * New "When to Collect Artwork" setting, store-wide and per product: at checkout (as before), optional or after checkout, or after checkout only. Customers who pay without a file upload it later on your branded Filecheck upload page, where it is checked (and proofed, if your workflow has a proof step).
 * Orders now send lines bought without a file to Filecheck once the order is paid or on hold, so they can be completed on the upload page. Unpaid checkouts are never sent.
@@ -181,6 +186,9 @@ Depending on your workflow rules, Filecheck can auto-correct common issues (RGB 
 * High-Performance Order Storage (HPOS) compatible.
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+Fixes uploads being added to the previous workflow's job when a product option changes the workflow.
 
 = 1.0.7 =
 Adds artwork after checkout: customers can pay first and upload their files later from a link in their order email.
