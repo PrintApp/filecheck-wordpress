@@ -111,6 +111,9 @@ PDF, PNG, and JPEG are the most common, and workflows can be configured for the 
 = Can I use different validation rules per product? =
 Yes. Set a global default workflow, then override the workflow, connector, and presentation mode (inline or dialog) per product from the **Filecheck** tab on the product edit screen. Selecting "None" disables Filecheck for that product.
 
+= A product option changes the workflow. How do I make sure the customer gets a separate job? =
+Call `window.filecheckWoo.setWorkflow('wf_...')` from the script that handles the option. It starts a new job for the new workflow and clears the previous one for guests and signed-in customers alike, so a file uploaded after the change is never added to a job approved under the old workflow. `window.filecheckWoo.reset()` starts a new job under the same workflow.
+
 = Does it support mobile uploads? =
 Yes. The Filecheck Element is fully responsive and works on iOS, Android, and tablets.
 

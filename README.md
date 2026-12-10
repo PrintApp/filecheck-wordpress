@@ -67,11 +67,29 @@ Because WooCommerce checkouts take various shapes and some plugins hijack the ca
 When standard forms are overridden or AJAX-cart engines bypass DOM inputs, WooCommerce still reads the `jobId` from the active cart session during validation and checkout.
 
 ### 4. Resuming Unfinished Uploads
-To prevent users losing their progress when reloading the page, the user's current `jobId` is saved to `localStorage` against the product ID on every status tick. When the initialize event detects a stored value, it pre-populates the config object's `jobId` parameter, allowing the element to seamlessly resume.
+To prevent users losing their progress when reloading the page, the user's current `jobId` is saved to `localStorage` (key `fc_job_{product_id}`) on every status tick, together with the workflow it was started under. On page load the stored job is passed to the element as `jobId` only when that workflow matches the page's workflow. The element ignores `workflowId` when it resumes a job, so resuming another workflow's job would add the new file to the old job. A stored job from another workflow, or a bare job id saved before 1.0.8, is discarded instead.
 
 The `localStorage` key is automatically purged when the user successfully clicks the add-to-cart submit action.
 
-### 5. Order Synchronization & Fulfillment
+### 5. Changing the Workflow on the Page
+When a product option decides the workflow (for example a "Fold" selector where Tri-Fold and Gate Fold use different workflows), switch it from the theme's or option plugin's script:
+
+```js
+window.filecheckWoo.setWorkflow('wf_...');
+```
+
+Switching always starts a new job. The previous job, and any proof the customer approved in it, is left behind, never appended to. The plugin clears the saved job from `localStorage`, from the WooCommerce session (guests included) and from the hidden `filecheck_job_id` field, then tells the element to start a new job for the new workflow. It works before the element has finished loading too.
+
+| Call | Does |
+|---|---|
+| `filecheckWoo.setWorkflow(workflowId)` | Switch to another workflow and start a new job. No-op if it is already the active one. |
+| `filecheckWoo.reset()` | Start a new job under the current workflow. |
+| `filecheckWoo.getWorkflow()` | The active workflow id. |
+| `filecheckWoo.getElement()` | The mounted `IntakeElement`, or `null` before it loads. |
+
+A store that swaps the workflow on the server and reloads the page needs no script: the stored job belongs to the old workflow, so it is not resumed.
+
+### 6. Order Synchronization & Fulfillment
 Upon standard or quick checkout:
 - The `_filecheck_job_id` is captured and permanent line-item metadata is created.
 - The order status and billing information is posted securely back to Filecheck so you can track job origins in the merchant back-office.
